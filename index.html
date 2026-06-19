@@ -1,0 +1,2913 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pseudocode Challenge - Belajar Berfikir Komputasional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-bubble {
+      font-family: 'Bubblegum Sans', cursive;
+    }
+    
+    .font-nunito {
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    .batik-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .glow-effect {
+      box-shadow: 0 0 30px rgba(251, 146, 60, 0.4);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .bounce-in {
+      animation: bounceIn 0.6s ease-out;
+    }
+    
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .slide-up {
+      animation: slideUp 0.5s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 2s infinite;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(251, 146, 60, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(251, 146, 60, 0.8); }
+    }
+    
+    .shake {
+      animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    .correct-flash {
+      animation: correctFlash 0.5s ease-out;
+    }
+    
+    @keyframes correctFlash {
+      0% { background-color: #22c55e; }
+      100% { background-color: transparent; }
+    }
+    
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .clickable-item {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .clickable-item:hover {
+      transform: scale(1.1);
+      filter: brightness(1.2);
+    }
+    
+    .found-item {
+      filter: brightness(1.5) saturate(1.2);
+      transform: scale(1.15);
+    }
+    
+    .progress-fill {
+      transition: width 0.5s ease;
+    }
+    
+    /* Celebration Animation */
+    .celebration {
+      animation: celebration 0.6s ease-out;
+    }
+    
+    @keyframes celebration {
+      0% { transform: scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1) rotate(5deg); opacity: 1; }
+    }
+    
+    /* Particle Animation */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      animation: particleFloat 1s ease-out forwards;
+    }
+    
+    @keyframes particleFloat {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-60px) scale(0); }
+    }
+    
+    /* Pulse Feedback */
+    .pulse-feedback {
+      animation: pulseFeedback 0.3s ease-out;
+    }
+    
+    @keyframes pulseFeedback {
+      0% { transform: scale(0.95); opacity: 0; }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Tech Background Animations */
+    .tech-bg {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tech-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(251, 146, 60, 0.08) 0%, transparent 50%);
+      animation: gradientShift 15s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+    
+    /* Floating Particles */
+    .floating-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .particle-dot {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(59, 130, 246, 0.3);
+      border-radius: 50%;
+      animation: floatParticle 20s infinite;
+    }
+    
+    .particle-dot:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+    .particle-dot:nth-child(2) { left: 20%; top: 50%; animation-delay: 2s; }
+    .particle-dot:nth-child(3) { left: 30%; top: 10%; animation-delay: 4s; }
+    .particle-dot:nth-child(4) { left: 50%; top: 70%; animation-delay: 1s; }
+    .particle-dot:nth-child(5) { left: 70%; top: 30%; animation-delay: 3s; }
+    .particle-dot:nth-child(6) { left: 80%; top: 60%; animation-delay: 5s; }
+    .particle-dot:nth-child(7) { left: 15%; top: 80%; animation-delay: 2.5s; }
+    .particle-dot:nth-child(8) { left: 85%; top: 15%; animation-delay: 1.5s; }
+    
+    @keyframes floatParticle {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(30px, -30px) scale(1.5); opacity: 0.6; }
+    }
+    
+    /* Connecting Lines */
+    .connecting-line {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+      animation: lineFlow 8s linear infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes lineFlow {
+      0% { transform: scaleX(0); transform-origin: left; }
+      50% { transform: scaleX(1); transform-origin: left; }
+      100% { transform: scaleX(0); transform-origin: right; }
+    }
+    
+    /* Card Float Animation */
+    .card-float {
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+    
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    /* Shimmer Effect */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmerEffect 3s infinite;
+    }
+    
+    @keyframes shimmerEffect {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Pulse Glow Enhanced */
+    .glow-pulse {
+      animation: glowPulseEffect 2s ease-in-out infinite;
+    }
+    
+    @keyframes glowPulseEffect {
+      0%, 100% { box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); }
+      50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+    }
+    
+    /* Content Fade In */
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Image Placeholder Styles */
+    .image-placeholder {
+      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+      border: 2px dashed rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .image-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      animation: placeholderPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes placeholderPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+    
+    .image-placeholder:hover {
+      border-color: rgba(59, 130, 246, 0.6);
+      background: linear-gradient(135deg, #bfdbfe 0%, #dbeafe 100%);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+    
+    .image-placeholder-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    
+    /* Mobile Responsive Adjustments */
+    @media (max-width: 768px) {
+      .font-bubble {
+        font-size: 1.75rem;
+      }
+      
+      h1 {
+        font-size: 1.5rem !important;
+      }
+      
+      h2 {
+        font-size: 1.25rem !important;
+      }
+      
+      h3 {
+        font-size: 1.1rem !important;
+      }
+      
+      .text-4xl {
+        font-size: 1.875rem !important;
+      }
+      
+      .text-3xl {
+        font-size: 1.5rem !important;
+      }
+      
+      .text-2xl {
+        font-size: 1.25rem !important;
+      }
+      
+      .text-xl {
+        font-size: 1rem !important;
+      }
+      
+      .text-lg {
+        font-size: 0.95rem !important;
+      }
+      
+      .p-8 {
+        padding: 1rem !important;
+      }
+      
+      .p-6 {
+        padding: 1rem !important;
+      }
+      
+      .px-6, .px-8 {
+        padding-left: 1rem !important;
+        padding-left: 1rem !important;
+      }
+      
+      .py-4, .py-6 {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+      }
+      
+      .gap-6 {
+        gap: 1rem !important;
+      }
+      
+      .gap-4 {
+        gap: 0.75rem !important;
+      }
+      
+      .mb-8 {
+        margin-bottom: 1rem !important;
+      }
+      
+      .mb-6 {
+        margin-bottom: 0.75rem !important;
+      }
+      
+      .mt-8 {
+        margin-top: 1rem !important;
+      }
+      
+      .mt-6 {
+        margin-top: 0.75rem !important;
+      }
+      
+      .max-w-6xl {
+        width: 100% !important;
+        padding: 0 1rem !important;
+      }
+      
+      .max-w-4xl {
+        width: 100% !important;
+        padding: 0 1rem !important;
+      }
+      
+      .w-24, .w-32 {
+        width: 6rem !important;
+        height: 6rem !important;
+      }
+      
+      .w-12 {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+      }
+      
+      /* Card Adjustments */
+      .card-float {
+        animation: none;
+        margin-bottom: 1rem;
+      }
+      
+      .floating-particles {
+        opacity: 0.3;
+      }
+      
+      /* Button Adjustments */
+      button {
+        font-size: 0.9rem !important;
+        padding: 0.75rem 1rem !important;
+      }
+      
+      input, select, textarea {
+        font-size: 1rem !important;
+        padding: 0.75rem !important;
+      }
+      
+      /* Grid Adjustments */
+      .grid {
+        grid-template-columns: 1fr !important;
+      }
+      
+      .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      
+      .grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      
+      .flex {
+        flex-wrap: wrap;
+      }
+      
+      /* Header Adjustments */
+      .absolute.top-4.right-4 {
+        gap: 0.5rem !important;
+      }
+      
+      .absolute.top-4.right-4 button {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        font-size: 1rem !important;
+      }
+      
+      /* Image Placeholder Height */
+      .h-60 {
+        height: 12rem !important;
+      }
+      
+      .h-40 {
+        height: 8rem !important;
+      }
+      
+      .h-32 {
+        height: 7rem !important;
+      }
+      
+      .h-64 {
+        height: 12rem !important;
+      }
+      
+      /* Flex Direction */
+      .flex-col {
+        flex-direction: column;
+      }
+      
+      .flex-row {
+        flex-direction: row;
+      }
+      
+      /* Modal Adjustments */
+      .max-w-md {
+        width: 100% !important;
+        margin: 1rem !important;
+      }
+      
+      /* Space adjustments */
+      .space-y-6 {
+        gap: 1rem !important;
+      }
+      
+      .space-y-4 {
+        gap: 0.75rem !important;
+      }
+      
+      .space-y-3 {
+        gap: 0.5rem !important;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        font-size: 0.9rem;
+      }
+      
+      .font-bubble {
+        font-size: 1.25rem;
+      }
+      
+      h1 {
+        font-size: 1.1rem !important;
+      }
+      
+      h2 {
+        font-size: 1rem !important;
+      }
+      
+      h3 {
+        font-size: 0.9rem !important;
+      }
+      
+      .text-6xl {
+        font-size: 2.5rem !important;
+      }
+      
+      .text-5xl {
+        font-size: 2rem !important;
+      }
+      
+      .text-4xl {
+        font-size: 1.5rem !important;
+      }
+      
+      .text-3xl {
+        font-size: 1.25rem !important;
+      }
+      
+      .text-2xl {
+        font-size: 1rem !important;
+      }
+      
+      .text-xl {
+        font-size: 0.9rem !important;
+      }
+      
+      .text-lg {
+        font-size: 0.85rem !important;
+      }
+      
+      .text-sm {
+        font-size: 0.8rem !important;
+      }
+      
+      .text-xs {
+        font-size: 0.7rem !important;
+      }
+      
+      /* Remove animations on very small screens */
+      .card-float,
+      .bounce-in,
+      .slide-up,
+      .fade-in-up {
+        animation: none !important;
+      }
+      
+      /* Reduce padding aggressively */
+      .p-8 {
+        padding: 0.75rem !important;
+      }
+      
+      .p-6 {
+        padding: 0.75rem !important;
+      }
+      
+      .p-4 {
+        padding: 0.5rem !important;
+      }
+      
+      .px-6, .px-8 {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+      }
+      
+      .py-4, .py-6 {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+      }
+      
+      /* Reduce gaps */
+      .gap-6 {
+        gap: 0.5rem !important;
+      }
+      
+      .gap-4 {
+        gap: 0.5rem !important;
+      }
+      
+      /* Reduce margins */
+      .mb-8, .mb-6 {
+        margin-bottom: 0.5rem !important;
+      }
+      
+      .mt-8, .mt-6 {
+        margin-top: 0.5rem !important;
+      }
+      
+      /* Header buttons smaller */
+      .absolute.top-4.right-4 {
+        top: 0.5rem !important;
+        right: 0.5rem !important;
+        gap: 0.25rem !important;
+      }
+      
+      .absolute.top-4.right-4 button {
+        width: 2rem !important;
+        height: 2rem !important;
+        font-size: 0.8rem !important;
+      }
+      
+      /* Flex layout for smaller screens */
+      .flex {
+        flex-direction: column;
+      }
+      
+      /* Image sizing */
+      .w-24 {
+        width: 4rem !important;
+        height: 4rem !important;
+      }
+      
+      .w-32 {
+        width: 5rem !important;
+        height: 5rem !important;
+      }
+      
+      .h-60 {
+        height: 8rem !important;
+      }
+      
+      .h-40 {
+        height: 6rem !important;
+      }
+      
+      .h-32 {
+        height: 5rem !important;
+      }
+      
+      .h-64 {
+        height: 10rem !important;
+      }
+      
+      /* Modal full width */
+      .max-w-md {
+        width: calc(100% - 1rem) !important;
+        margin: 0.5rem !important;
+      }
+      
+      .max-w-4xl, .max-w-6xl {
+        width: calc(100% - 1rem) !important;
+        padding: 0 0.5rem !important;
+      }
+      
+      /* Inline flex adjustments */
+      .inline-block {
+        display: block;
+        width: 100%;
+      }
+      
+      /* Grid single column */
+      .grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.5rem !important;
+      }
+      
+      .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+      }
+      
+      .grid-cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+      
+      /* Prose adjustments */
+      .prose {
+        font-size: 0.9rem;
+      }
+      
+      .prose h3 {
+        font-size: 1rem;
+      }
+      
+      .prose h4 {
+        font-size: 0.95rem;
+      }
+      
+      /* Space between list items */
+      .space-y-6 {
+        gap: 0.5rem !important;
+      }
+      
+      .space-y-4 {
+        gap: 0.4rem !important;
+      }
+      
+      .space-y-3 {
+        gap: 0.3rem !important;
+      }
+      
+      .space-y-2 {
+        gap: 0.2rem !important;
+      }
+      
+      /* Button sizing */
+      button, input, select, textarea {
+        font-size: 0.9rem !important;
+        padding: 0.6rem 0.75rem !important;
+        min-height: 2.5rem;
+      }
+      
+      /* Remove minimum width on buttons */
+      button {
+        width: 100% !important;
+      }
+      
+      /* Overlay and modal adjustments */
+      .fixed.inset-0 {
+        padding: 0.5rem !important;
+      }
+    }
+    
+    /* Landscape mode adjustments */
+    @media (max-height: 500px) {
+      .floating-particles {
+        display: none;
+      }
+      
+      .particle-dot {
+        display: none;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-nunito" style="background-color: #f0f9ff;"><!-- Background Music -->
+  <audio id="bg-music" loop style="display: none;"><source src="audio/Energy_Overload.mp3" type="audio/mpeg">
+  </audio>
+  <div id="app" class="h-full w-full overflow-auto"></div>
+  <script>
+    // Application State
+    let currentMenu = 'home'; // home, belajar, bermain, berlatih
+    let currentSubMenu = null;
+    let currentSlide = 0;
+    let score = 0;
+    let totalQuestions = 0;
+    let answeredQuestions = new Set();
+    let studentName = '';
+    let studentClass = '';
+    let gameStarted = false;
+    
+    // Default Config
+    const defaultConfig = {
+      app_title: 'Pseudocode Challenge',
+      welcome_text: 'Selamat Datang di Pseudocode Challenge!',
+      primary_color: '#1e40af',
+      secondary_color: '#dbeafe',
+      text_color: '#1e3a8a',
+      accent_color: '#059669',
+      bg_color: '#f0f9ff'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Menu Data
+    const menuStructure = {
+      belajar: {
+        title: '📚 Belajar',
+        emoji: '📚',
+        icon: '📖',
+        items: [
+          {
+            id: 'pengertian',
+            title: 'Pengertian Pseudocode',
+            subtitle: 'Definisi, Fungsi & Kegunaan',
+            icon: '🎯',
+            image: 'pengertian',
+            description: 'Pelajari apa itu pseudocode dan mengapa penting untuk programmer.',
+            content: `
+              <div class="prose prose-lg max-w-none">
+                <h3 class="text-2xl font-bold mb-4">Pengertian Pseudocode</h3>
+                <p class="mb-4">Pseudocode adalah cara penulisan algoritma yang menggunakan bahasa yang mudah dipahami manusia, bukan bahasa pemrograman formal.</p>
+                
+                <h4 class="text-xl font-bold mb-3 mt-6">Fungsi Pseudocode:</h4>
+                <ul class="list-disc list-inside mb-4 space-y-2">
+                  <li>Merencanakan logika program sebelum coding</li>
+                  <li>Mengkomunikasikan ide algoritma dengan tim</li>
+                  <li>Mempermudah pemahaman alur program</li>
+                  <li>Menjadi jembatan antara masalah dan solusi pemrograman</li>
+                </ul>
+                
+                <h4 class="text-xl font-bold mb-3 mt-6">Contoh Sederhana:</h4>
+                <div class="bg-gray-100 p-4 rounded-lg mb-4 font-mono text-sm">
+                  MULAI<br>
+                  &nbsp;&nbsp;INPUT nama<br>
+                  &nbsp;&nbsp;TAMPILKAN "Halo, " + nama<br>
+                  SELESAI
+                </div>
+              </div>
+            `,
+            quiz: {
+              question: 'Apa fungsi utama pseudocode?',
+              options: [
+                'Untuk langsung menjalankan program',
+                'Untuk merencanakan logika sebelum programming',
+                'Untuk mengubah bahasa inggris ke bahasa Indonesia',
+                'Hanya untuk dokumentasi perusahaan'
+              ],
+              correct: 1
+            }
+          },
+          {
+            id: 'struktur',
+            title: 'Struktur Dasar Pseudocode',
+            subtitle: 'Algoritma, Input/Output & Proses',
+            icon: '🔧',
+            image: 'struktur',
+            description: 'Kuasai elemen dasar dalam penulisan pseudocode.',
+            content: `
+              <div class="prose prose-lg max-w-none">
+                <h3 class="text-2xl font-bold mb-4">Struktur Dasar Pseudocode</h3>
+                
+                <h4 class="text-xl font-bold mb-3">1. Deklarasi (Mulai & Selesai)</h4>
+                <div class="bg-gray-100 p-4 rounded-lg mb-4 font-mono">MULAI ... SELESAI</div>
+                
+                <h4 class="text-xl font-bold mb-3">2. Input (Menerima Data)</h4>
+                <div class="bg-gray-100 p-4 rounded-lg mb-4 font-mono">INPUT variabel</div>
+                
+                <h4 class="text-xl font-bold mb-3">3. Proses (Pengolahan Data)</h4>
+                <div class="bg-gray-100 p-4 rounded-lg mb-4 font-mono">variabel ← nilai</div>
+                
+                <h4 class="text-xl font-bold mb-3">4. Output (Menampilkan Hasil)</h4>
+                <div class="bg-gray-100 p-4 rounded-lg mb-4 font-mono">TAMPILKAN variabel</div>
+              </div>
+            `,
+            quiz: {
+              question: 'Instruksi mana yang digunakan untuk menerima input dari user?',
+              options: [
+                'TAMPILKAN',
+                'INPUT',
+                'PROSES',
+                'OUTPUT'
+              ],
+              correct: 1
+            }
+          },
+          {
+            id: 'tipedata',
+            title: 'Tipe Data & Variabel',
+            subtitle: 'Konsep & Penggunaan dalam Pseudocode',
+            icon: '📊',
+            image: 'tipedata',
+            description: 'Pahami tipe data dan cara menggunakan variabel.',
+            content: `
+              <div class="prose prose-lg max-w-none">
+                <h3 class="text-2xl font-bold mb-4">Tipe Data & Variabel</h3>
+                
+                <h4 class="text-xl font-bold mb-3">Tipe Data Dasar:</h4>
+                
+                <div class="mb-4">
+                  <strong>1. INTEGER (Bilangan Bulat)</strong>
+                  <div class="bg-gray-100 p-3 rounded mt-2 font-mono">nilai_umur ← 17</div>
+                </div>
+                
+                <div class="mb-4">
+                  <strong>2. REAL/FLOAT (Bilangan Desimal)</strong>
+                  <div class="bg-gray-100 p-3 rounded mt-2 font-mono">nilai_rata ← 8.5</div>
+                </div>
+                
+                <div class="mb-4">
+                  <strong>3. STRING (Teks)</strong>
+                  <div class="bg-gray-100 p-3 rounded mt-2 font-mono">nama ← "Eka Yani"</div>
+                </div>
+                
+                <div class="mb-4">
+                  <strong>4. BOOLEAN (Benar/Salah)</strong>
+                  <div class="bg-gray-100 p-3 rounded mt-2 font-mono">lulus ← BENAR</div>
+                </div>
+              </div>
+            `,
+            quiz: {
+              question: 'Tipe data apa yang tepat untuk menyimpan nama siswa?',
+              options: [
+                'INTEGER',
+                'STRING',
+                'BOOLEAN',
+                'REAL'
+              ],
+              correct: 1
+            }
+          },
+          {
+            id: 'kontrol',
+            title: 'Kontrol Program',
+            subtitle: 'If/Else, Loop & Struktur Kondisional',
+            icon: '⚡',
+            image: 'kontrol',
+            description: 'Kuasai logika percabangan dan perulangan.',
+            content: `
+              <div class="prose prose-lg max-w-none">
+                <h3 class="text-2xl font-bold mb-4">Kontrol Program</h3>
+                
+                <h4 class="text-xl font-bold mb-3">1. Percabangan (IF-ELSE)</h4>
+                <div class="bg-gray-100 p-3 rounded mb-4 font-mono text-sm">
+                  IF nilai ≥ 70 THEN<br>
+                  &nbsp;&nbsp;TAMPILKAN "LULUS"<br>
+                  ELSE<br>
+                  &nbsp;&nbsp;TAMPILKAN "TIDAK LULUS"<br>
+                  END IF
+                </div>
+                
+                <h4 class="text-xl font-bold mb-3">2. Perulangan (LOOP)</h4>
+                <div class="bg-gray-100 p-3 rounded mb-4 font-mono text-sm">
+                  FOR i = 1 TO 5 DO<br>
+                  &nbsp;&nbsp;TAMPILKAN i<br>
+                  END FOR
+                </div>
+                
+                <h4 class="text-xl font-bold mb-3">3. Perulangan Kondisional (WHILE)</h4>
+                <div class="bg-gray-100 p-3 rounded mb-4 font-mono text-sm">
+                  WHILE x < 10 DO<br>
+                  &nbsp;&nbsp;x ← x + 1<br>
+                  END WHILE
+                </div>
+              </div>
+            `,
+            quiz: {
+              question: 'Pernyataan mana yang digunakan untuk perulangan dengan kondisi tertentu?',
+              options: [
+                'IF-ELSE',
+                'WHILE',
+                'FOR',
+                'INPUT'
+              ],
+              correct: 1
+            }
+          }
+        ]
+      },
+      
+      bermain: {
+        title: '🎮 Bermain',
+        emoji: '🎮',
+        icon: '🎯',
+        items: [
+          { id: 'game1', title: 'Jodoh Algoritma 1', category: 'Jodoh', difficulty: '⭐' },
+          { id: 'game2', title: 'Jodoh Algoritma 2', category: 'Jodoh', difficulty: '⭐⭐' },
+          { id: 'game3', title: 'Cari Pseudocode 1', category: 'Klik', difficulty: '⭐' },
+          { id: 'game4', title: 'Cari Pseudocode 2', category: 'Klik', difficulty: '⭐⭐' },
+          { id: 'game5', title: 'Cari Pseudocode 3', category: 'Klik', difficulty: '⭐⭐⭐' },
+          { id: 'game6', title: 'Urutkan Program 1', category: 'Urut', difficulty: '⭐⭐' },
+          { id: 'game7', title: 'Urutkan Program 2', category: 'Urut', difficulty: '⭐⭐⭐' },
+          { id: 'game8', title: 'Kumpul Syntax 1', category: 'Kumpul Berwaktu', difficulty: '⭐⭐' },
+          { id: 'game9', title: 'Kumpul Syntax 2', category: 'Kumpul Berwaktu', difficulty: '⭐⭐⭐' },
+          { id: 'game10', title: 'Sambung Pseudocode', category: 'Sambung', difficulty: '⭐⭐⭐' }
+        ]
+      },
+      
+      berlatih: {
+        title: '✍️ Berlatih',
+        emoji: '✍️',
+        icon: '📝',
+        items: [
+          { id: 'pg1', title: 'Pilihan Ganda 1', type: 'Pilihan Ganda', difficulty: '⭐' },
+          { id: 'pg2', title: 'Pilihan Ganda 2', type: 'Pilihan Ganda', difficulty: '⭐⭐' },
+          { id: 'pg3', title: 'Pilihan Ganda 3', type: 'Pilihan Ganda', difficulty: '⭐⭐⭐' },
+          { id: 'bs1', title: 'Benar/Salah 1', type: 'Benar/Salah', difficulty: '⭐' },
+          { id: 'bs2', title: 'Benar/Salah 2', type: 'Benar/Salah', difficulty: '⭐⭐' },
+          { id: 'ir1', title: 'Isian Rumpang 1', type: 'Isian Rumpang', difficulty: '⭐' },
+          { id: 'ir2', title: 'Isian Rumpang 2', type: 'Isian Rumpang', difficulty: '⭐⭐' },
+          { id: 'pb1', title: 'Pilih Banyak 1', type: 'Pilih Banyak', difficulty: '⭐⭐' },
+          { id: 'pb2', title: 'Pilih Banyak 2', type: 'Pilih Banyak', difficulty: '⭐⭐⭐' },
+          { id: 'jodoh1', title: 'Jodohkan', type: 'Jodoh', difficulty: '⭐⭐⭐' }
+        ]
+      }
+    };
+    
+    // Render Functions
+    function renderApp() {
+      const app = document.getElementById('app');
+      
+      if (!gameStarted) {
+        app.innerHTML = renderLoginPage();
+      } else if (currentMenu === 'home') {
+        app.innerHTML = renderHomePage();
+      } else if (currentMenu === 'belajar' && !currentSubMenu) {
+        app.innerHTML = renderBelajarMenu();
+      } else if (currentMenu === 'belajar' && currentSubMenu) {
+        app.innerHTML = renderBelajarContent();
+      } else if (currentMenu === 'bermain' && !currentSubMenu) {
+        app.innerHTML = renderBermainMenu();
+      } else if (currentMenu === 'bermain' && currentSubMenu) {
+        app.innerHTML = renderGamePage();
+      } else if (currentMenu === 'berlatih' && !currentSubMenu) {
+        app.innerHTML = renderBerlatihMenu();
+      } else if (currentMenu === 'berlatih' && currentSubMenu) {
+        app.innerHTML = renderQuizPage();
+      }
+      
+      applyColors();
+    }
+    
+    function renderLoginPage() {
+      return `
+        <div class="min-h-full w-full tech-bg flex flex-col items-center justify-center p-6 relative">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Top Right Buttons -->
+          <div class="absolute top-4 right-4 flex gap-3">
+            <button onclick="showMateriInfo()" class="w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-lg font-bold hover:scale-110 transition-transform" style="background-color: ${config.primary_color}; color: white">
+              ℹ
+            </button>
+            <button onclick="showProfilPengembang()" class="w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-xl hover:scale-110 transition-transform" style="background-color: ${config.accent_color}">
+              ⭐
+            </button>
+          </div>
+          
+          <div class="max-w-md w-full text-center bounce-in">
+            <!-- Logo -->
+            <div class="mb-8">
+              <div class="inline-block p-6 rounded-full glow-effect" style="background-color: ${config.secondary_color}">
+                <svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto">
+                  <circle cx="50" cy="50" r="45" fill="${config.primary_color}"/>
+                  <circle cx="50" cy="50" r="38" fill="${config.secondary_color}"/>
+                  <text x="50" y="40" text-anchor="middle" font-size="20" fill="${config.primary_color}">💻</text>
+                  <text x="50" y="65" text-anchor="middle" font-size="10" font-weight="bold" fill="${config.text_color}">PSEUDOCODE</text>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="font-bubble text-4xl mb-6" style="color: ${config.primary_color}">
+              Masuk Pseudocode Challenge
+            </h1>
+            
+            <!-- Form -->
+            <form onsubmit="startLogin(event)" class="space-y-6">
+              <!-- Name Input -->
+              <div>
+                <label class="block text-left font-semibold mb-3" style="color: ${config.text_color}">
+                  👤 Nama Kamu:
+                </label>
+                <input 
+                  type="text" 
+                  id="student-name"
+                  maxlength="30"
+                  placeholder="Masukkan nama lengkap..."
+                  required
+                  class="w-full px-4 py-3 rounded-xl border-2 font-semibold text-lg focus:outline-none focus:ring-4 transition-all"
+                  style="border-color: ${config.primary_color}; color: ${config.text_color}"
+                />
+              </div>
+              
+              <!-- Class Selection -->
+              <div>
+                <label class="block text-left font-semibold mb-3" style="color: ${config.text_color}">
+                  📚 Kelas:
+                </label>
+                <select 
+                  id="student-class"
+                  class="w-full px-4 py-3 rounded-xl border-2 font-semibold text-lg focus:outline-none focus:ring-4 transition-all"
+                  style="border-color: ${config.primary_color}; color: ${config.text_color}"
+                >
+                  <option value="">-- Pilih Kelas --</option>
+                  <option value="10A">10A</option>
+                  <option value="10B">10B</option>
+                  <option value="10C">10C</option>
+                  <option value="10D">10D</option>
+                  <option value="10E">10E</option>
+                  <option value="10F">10F</option>
+                  <option value="10G">10G</option>
+                  <option value="10H">10H</option>
+                  <option value="10I">10I</option>
+                  <option value="10J">10J</option>
+                  <option value="10K">10K</option>
+				  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              
+              <!-- Info Card -->
+              <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+                <p class="text-sm" style="color: ${config.text_color}">
+                  ✨ <strong>Siap belajar Pseudocode?</strong>
+                </p>
+              </div>
+              
+              <!-- Start Button -->
+              <button 
+                type="submit"
+                class="w-full px-6 py-4 rounded-full text-xl font-bold text-white shadow-xl pulse-glow transform hover:scale-105 transition-all"
+                style="background-color: ${config.primary_color}"
+              >
+                🚀 Mulai!
+              </button>
+              
+              <!-- Music Control -->
+              <button 
+                type="button"
+                onclick="toggleBackgroundMusic()"
+                class="w-full mt-3 px-6 py-3 rounded-full text-lg font-bold text-white transform hover:scale-105 transition-all flex items-center justify-center gap-2"
+                id="music-toggle-btn"
+                style="background-color: ${config.accent_color}"
+              >
+                🎵 Putar Musik Latar
+              </button>
+            </form>
+            
+            <p class="mt-6 text-xs opacity-70" style="color: ${config.text_color}">
+              Kelas 10 SMA • Pelajaran INFORMATIKA
+            </p>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderHomePage() {
+      return `
+        <div class="min-h-full w-full overflow-auto tech-bg" style="background-color: ${config.bg_color}">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, ${config.primary_color}, ${config.accent_color})">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+              <div class="text-white">
+                <h1 class="font-bubble text-4xl font-bold mb-2">${config.app_title}</h1>
+                <p class="text-lg opacity-90">Selamat datang, <strong>${studentName}</strong> (${studentClass})</p>
+              </div>
+              <button onclick="logoutUser()" class="px-6 py-3 bg-white text-red-600 rounded-full font-bold hover:bg-gray-100 transition-all">
+                🚪 Keluar
+              </button>
+            </div>
+          </div>
+          
+          <!-- Main Content -->
+          <div class="p-6 max-w-6xl mx-auto">
+            <!-- Info Card -->
+            <div class="mb-8 p-6 rounded-2xl shadow-lg" style="background-color: white">
+              <p class="text-lg" style="color: ${config.text_color}">
+                📚 ${config.welcome_text}
+              </p>
+            </div>
+            
+            <!-- Menu Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Belajar -->
+              <div onclick="goToMenu('belajar')" class="p-6 rounded-2xl shadow-lg cursor-pointer card-hover transform hover:scale-105 transition-all card-float" style="background: linear-gradient(135deg, #60a5fa, #3b82f6)">
+                <div class="mb-6 w-full h-40 rounded-xl overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05))">
+                  <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=300&fit=crop" alt="Belajar" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><rect x=\"30\" y=\"40\" width=\"50\" height=\"60\" fill=\"#fbbf24\" rx=\"3\"/><rect x=\"32\" y=\"38\" width=\"50\" height=\"60\" fill=\"#f59e0b\" rx=\"3\"/><rect x=\"34\" y=\"36\" width=\"50\" height=\"60\" fill=\"#ec4899\" rx=\"3\"/><line x1=\"40\" y1=\"50\" x2=\"75\" y2=\"50\" stroke=\"white\" stroke-width=\"2\"/><line x1=\"40\" y1=\"60\" x2=\"75\" y2=\"60\" stroke=\"white\" stroke-width=\"2\"/><line x1=\"40\" y1=\"70\" x2=\"75\" y2=\"70\" stroke=\"white\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"50\" r=\"12\" fill=\"#fbbf24\"/><rect x=\"126\" y=\"62\" width=\"8\" height=\"8\" fill=\"#fbbf24\"/><path d=\"M 122 72 L 138 72\" stroke=\"#fbbf24\" stroke-width=\"2\"/><path d=\"M 120 76 L 140 76\" stroke=\"#fbbf24\" stroke-width=\"2\"/><path d=\"M 122 80 L 138 80\" stroke=\"#fbbf24\" stroke-width=\"2\"/></svg>'">
+                </div>
+                <div class="text-5xl mb-4">📚</div>
+                <h2 class="text-2xl font-bold text-white mb-2">Belajar</h2>
+                <p class="text-white opacity-90">4 Materi Pembelajaran</p>
+                <div class="mt-4 text-white text-sm">
+                  📖 Pengertian Pseudocode<br>
+                  🔧 Struktur Dasar<br>
+                  📊 Tipe Data & Variabel<br>
+                  ⚡ Kontrol Program
+                </div>
+              </div>
+              
+              <!-- Bermain -->
+              <div onclick="goToMenu('bermain')" class="p-6 rounded-2xl shadow-lg cursor-pointer card-hover transform hover:scale-105 transition-all card-float" style="background: linear-gradient(135deg, #f59e0b, #f97316)">
+                <div class="mb-6 w-full h-40 rounded-xl overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05))">
+                  <img src="https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=400&h=300&fit=crop" alt="Bermain" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><ellipse cx=\"100\" cy=\"70\" rx=\"45\" ry=\"35\" fill=\"#ec4899\"/><ellipse cx=\"100\" cy=\"70\" rx=\"42\" ry=\"32\" fill=\"#f472b6\"/><rect x=\"45\" y=\"50\" width=\"8\" height=\"30\" fill=\"white\" rx=\"2\"/><rect x=\"37\" y=\"58\" width=\"30\" height=\"8\" fill=\"white\" rx=\"2\"/><circle cx=\"155\" cy=\"45\" r=\"6\" fill=\"#fbbf24\"/><circle cx=\"165\" cy=\"55\" r=\"6\" fill=\"#ec4899\"/><circle cx=\"155\" cy=\"65\" r=\"6\" fill=\"#10b981\"/><circle cx=\"145\" cy=\"55\" r=\"6\" fill=\"#3b82f6\"/><path d=\"M 100 15 L 105 25 L 115 25 L 107 31 L 110 41 L 100 35 L 90 41 L 93 31 L 85 25 L 95 25 Z\" fill=\"#fbbf24\"/></svg>'">
+                </div>
+                <div class="text-5xl mb-4">🎮</div>
+                <h2 class="text-2xl font-bold text-white mb-2">Bermain</h2>
+                <p class="text-white opacity-90">10 Permainan Seru</p>
+                <div class="mt-4 text-white text-sm">
+                  🔗 2 Jodoh<br>
+                  👆 3 Klik<br>
+                  📋 2 Urut<br>
+                  ⏱️ 2 Kumpul + 1 Sambung
+                </div>
+              </div>
+              
+              <!-- Berlatih -->
+              <div onclick="goToMenu('berlatih')" class="p-6 rounded-2xl shadow-lg cursor-pointer card-hover transform hover:scale-105 transition-all card-float" style="background: linear-gradient(135deg, #10b981, #059669)">
+                <div class="mb-6 w-full h-40 rounded-xl overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05))">
+                  <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop" alt="Berlatih" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><rect x=\"40\" y=\"25\" width=\"70\" height=\"90\" fill=\"#fbbf24\" rx=\"3\"/><rect x=\"42\" y=\"27\" width=\"66\" height=\"86\" fill=\"#fcd34d\" rx=\"2\"/><rect x=\"95\" y=\"20\" width=\"10\" height=\"15\" fill=\"#78350f\" rx=\"2\"/><line x1=\"50\" y1=\"45\" x2=\"85\" y2=\"45\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"50\" y1=\"58\" x2=\"80\" y2=\"58\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"50\" y1=\"71\" x2=\"75\" y2=\"71\" stroke=\"#78350f\" stroke-width=\"2\"/><line x1=\"50\" y1=\"84\" x2=\"80\" y2=\"84\" stroke=\"#78350f\" stroke-width=\"2\"/><path d=\"M 110 60 L 120 70 L 135 50\" stroke=\"#10b981\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>'">
+                </div>
+                <div class="text-5xl mb-4">✍️</div>
+                <h2 class="text-2xl font-bold text-white mb-2">Berlatih</h2>
+                <p class="text-white opacity-90">10 Soal Evaluasi</p>
+                <div class="mt-4 text-white text-sm">
+                  ✅ 3 Pilihan Ganda<br>
+                  ✔️ 2 Benar/Salah<br>
+                  📝 2 Isian Rumpang<br>
+                  ☑️ 2 Pilih Banyak + 1 Jodoh
+                </div>
+              </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-6 rounded-xl text-center" style="background-color: white">
+                <div class="text-4xl font-bold" style="color: ${config.primary_color}">4</div>
+                <p class="text-sm font-semibold mt-2" style="color: ${config.text_color}">Materi Pembelajaran</p>
+              </div>
+              <div class="p-6 rounded-xl text-center" style="background-color: white">
+                <div class="text-4xl font-bold" style="color: ${config.accent_color}">10</div>
+                <p class="text-sm font-semibold mt-2" style="color: ${config.text_color}">Permainan Interaktif</p>
+              </div>
+              <div class="p-6 rounded-xl text-center" style="background-color: white">
+                <div class="text-4xl font-bold" style="color: #f59e0b}">10</div>
+                <p class="text-sm font-semibold mt-2" style="color: ${config.text_color}">Soal Evaluasi</p>
+              </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-12 pt-8 border-t-2 text-center" style="border-color: ${config.secondary_color}">
+              <p class="text-xs opacity-70" style="color: ${config.text_color}">
+                © 2026 - Dikembangkan oleh <strong>EKA YANI, S.Kom.</strong><br>
+                <span class="text-xs mt-1 inline-block">SMA Muhammadiyah Boarding School</span><br>
+                <span class="text-xs mt-1 inline-block">Pelajaran Informatika • Fase E • Kelas X</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderBelajarMenu() {
+      const items = menuStructure.belajar.items;
+      const belajarImages = {
+        pengertian: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+        struktur: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+        tipedata: 'https://images.unsplash.com/photo-1516534775068-bb6baff4854d?w=400&h=300&fit=crop',
+        kontrol: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop'
+      };
+      return `
+        <div class="min-h-full w-full overflow-auto tech-bg" style="background-color: ${config.bg_color}">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, ${config.primary_color}, #1e7e34)">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+              <div class="text-white">
+                <h1 class="font-bubble text-4xl font-bold mb-2">📚 Belajar</h1>
+                <p class="text-lg opacity-90">4 Materi Pembelajaran Pseudocode</p>
+              </div>
+              <button onclick="goToMenu('home')" class="px-6 py-3 bg-white text-blue-600 rounded-full font-bold hover:bg-gray-100 transition-all">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${items.map((item, idx) => `
+                <div onclick="viewBelajarItem('${item.id}')" class="p-6 rounded-2xl shadow-lg cursor-pointer card-hover fade-in-up" style="background-color: white; border-left: 6px solid ${config.primary_color}; animation-delay: ${idx * 0.1}s">
+                  <div class="mb-6 w-full h-40 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe)">
+                    <img src="${belajarImages[item.id] || 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop'}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><rect x=\"40\" y=\"30\" width=\"120\" height=\"80\" fill=\"#3b82f6\" rx=\"4\"/><circle cx=\"80\" cy=\"60\" r=\"15\" fill=\"white\"/><path d=\"M 160 90 L 180 110 M 180 90 L 160 110\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"white\" font-weight=\"bold\">BELAJAR</text></svg>'">
+                  </div>
+                  <div class="flex items-start gap-4">
+                    <div class="text-4xl">${item.icon}</div>
+                    <div class="flex-1">
+                      <h3 class="text-2xl font-bold mb-2" style="color: ${config.primary_color}">${item.title}</h3>
+                      <p class="text-sm mb-4" style="color: ${config.text_color}">${item.subtitle}</p>
+                      <p class="text-sm opacity-70">${item.description}</p>
+                      <div class="mt-4 inline-block px-4 py-2 rounded-full text-white text-sm font-semibold glow-pulse" style="background-color: ${config.primary_color}">
+                        Pelajari →
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderBelajarContent() {
+      const items = menuStructure.belajar.items;
+      const current = items.find(i => i.id === currentSubMenu);
+      if (!current) return '';
+      
+      const belajarImages = {
+        pengertian: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+        struktur: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+        tipedata: 'https://images.unsplash.com/photo-1516534775068-bb6baff4854d?w=400&h=300&fit=crop',
+        kontrol: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop'
+      };
+      
+      return `
+        <div class="min-h-full w-full overflow-auto tech-bg" style="background-color: ${config.bg_color}">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, ${config.primary_color}, #1e7e34)">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+              <h1 class="font-bubble text-3xl font-bold text-white">${current.title}</h1>
+              <button onclick="currentSubMenu = null; currentMenu = 'belajar'; renderApp()" class="px-6 py-3 bg-white rounded-full font-bold hover:bg-gray-100 transition-all" style="color: ${config.primary_color}">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6 max-w-4xl mx-auto">
+            <!-- Learning Content with Image -->
+            <div class="mb-8 p-8 rounded-2xl shadow-lg fade-in-up" style="background-color: white">
+              <div class="mb-6 w-full h-60 rounded-xl overflow-hidden" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe)">
+                <img src="${belajarImages[current.id] || 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop'}" alt="${current.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><rect x=\"30\" y=\"20\" width=\"140\" height=\"100\" fill=\"#3b82f6\" rx=\"4\"/><circle cx=\"80\" cy=\"50\" r=\"15\" fill=\"white\"/><circle cx=\"130\" cy=\"55\" r=\"12\" fill=\"#fbbf24\" opacity=\"0.7\"/><path d=\"M 40 95 L 100 65 L 160 95\" stroke=\"white\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>'">
+              </div>
+              ${current.content}
+            </div>
+            
+            <!-- Quiz Section -->
+            <div class="p-8 rounded-2xl shadow-lg fade-in-up" style="background-color: white; animation-delay: 0.2s">
+              <h4 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">❓ Mini-Kuis</h4>
+              
+              <p class="text-lg font-semibold mb-6" style="color: ${config.text_color}">${current.quiz.question}</p>
+              
+              <div class="space-y-3 mb-6">
+                ${current.quiz.options.map((opt, i) => `
+                  <button onclick="checkBelajarAnswer(${i}, ${current.quiz.correct})" class="w-full p-4 rounded-xl text-left font-semibold transition-all hover:shadow-lg card-hover shimmer" style="background-color: ${config.secondary_color}; color: ${config.text_color}">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full mr-3 text-white" style="background-color: ${config.primary_color}">${String.fromCharCode(65 + i)}</span>
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              
+              <div id="answer-feedback" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderBermainMenu() {
+      const items = menuStructure.bermain.items;
+      return `
+        <div class="min-h-full w-full overflow-auto tech-bg" style="background-color: ${config.bg_color}">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, #f59e0b, #f97316)">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+              <div class="text-white">
+                <h1 class="font-bubble text-4xl font-bold mb-2">🎮 Bermain</h1>
+                <p class="text-lg opacity-90">10 Permainan Seru tentang Pseudocode</p>
+              </div>
+              <button onclick="goToMenu('home')" class="px-6 py-3 bg-white text-orange-600 rounded-full font-bold hover:bg-gray-100 transition-all">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${items.map((item, idx) => {
+                const gameImages = {
+                  game1: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+                  game2: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+                  game3: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+                  game4: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+                  game5: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+                  game6: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+                  game7: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+                  game8: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+                  game9: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+                  game10: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop'
+                };
+                return `
+                <div onclick="playGame('${item.id}')" class="p-6 rounded-2xl shadow-lg cursor-pointer card-hover card-float fade-in-up" style="background-color: white; border-top: 4px solid #f59e0b; animation-delay: ${idx * 0.08}s">
+                  <div class="mb-4 w-full h-32 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, #fed7aa, #fdba74)">
+                    <img src="${gameImages[item.id] || 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop'}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><rect x=\"30\" y=\"30\" width=\"140\" height=\"80\" fill=\"#fbbf24\" rx=\"4\"/><circle cx=\"70\" cy=\"50\" r=\"8\" fill=\"white\"/><circle cx=\"100\" cy=\"60\" r=\"8\" fill=\"white\"/><circle cx=\"130\" cy=\"50\" r=\"8\" fill=\"white\"/><path d=\"M 40 90 Q 100 110 160 90\" stroke=\"white\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></svg>'">
+                  </div>
+                  <h3 class="text-xl font-bold mb-2" style="color: #f59e0b">${item.title}</h3>
+                  <p class="text-sm mb-3" style="color: ${config.text_color}">Kategori: <strong>${item.category}</strong></p>
+                  <p class="text-xl mb-4">${item.difficulty}</p>
+                  <div class="px-4 py-2 rounded-full bg-orange-100 text-orange-600 font-bold text-sm inline-block glow-pulse">
+                    Mainkan →
+                  </div>
+                </div>
+              `}).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderGamePage() {
+      const gameId = currentSubMenu;
+      const games = {
+        game1: {
+          title: 'Jodoh Algoritma 1',
+          type: 'jodoh',
+          difficulty: '⭐',
+          pairs: [
+            { left: 'Instruksi menerima data', right: 'OUTPUT' },
+            { left: 'Instruksi menampilkan data', right: 'INPUT' },
+            { left: 'Instruksi pengolahan data', right: 'PROSES' },
+            { left: 'Tanda mulai program', right: 'MULAI' }
+          ]
+        },
+        game2: {
+          title: 'Jodoh Algoritma 2',
+          type: 'jodoh',
+          difficulty: '⭐⭐',
+          pairs: [
+            { left: 'Tipe data untuk bilangan bulat', right: 'INTEGER' },
+            { left: 'Tipe data untuk teks', right: 'STRING' },
+            { left: 'Tipe data untuk desimal', right: 'REAL' },
+            { left: 'Tipe data untuk benar/salah', right: 'BOOLEAN' },
+            { left: 'Simbol assignment/penugasan', right: '←' }
+          ]
+        },
+        game3: {
+          title: 'Cari Pseudocode 1',
+          type: 'klik',
+          difficulty: '⭐',
+          content: 'Temukan semua kata kunci pseudocode di grid berikut!',
+          words: ['MULAI', 'INPUT', 'OUTPUT', 'PROSES', 'SELESAI'],
+          grid: [
+            ['M', 'U', 'L', 'A', 'I', 'X', 'P'],
+            ['I', 'X', 'X', 'P', 'R', 'O', 'S'],
+            ['N', 'X', 'S', 'E', 'L', 'E', 'S'],
+            ['P', 'U', 'T', 'X', 'X', 'X', 'A'],
+            ['U', 'T', 'P', 'U', 'T', 'X', 'I']
+          ]
+        },
+        game4: {
+          title: 'Cari Pseudocode 2',
+          type: 'klik',
+          difficulty: '⭐⭐',
+          content: 'Temukan kata kunci lanjutan di grid berikut!',
+          words: ['IF', 'ELSE', 'FOR', 'WHILE', 'DO', 'END'],
+          grid: [
+            ['I', 'F', 'X', 'E', 'L', 'S', 'E'],
+            ['F', 'O', 'R', 'X', 'D', 'O', 'X'],
+            ['W', 'H', 'I', 'L', 'E', 'X', 'E'],
+            ['E', 'N', 'D', 'X', 'X', 'F', 'O']
+          ]
+        },
+        game5: {
+          title: 'Cari Pseudocode 3',
+          type: 'klik',
+          difficulty: '⭐⭐⭐',
+          content: 'Temukan semua tipe data di grid berikut!',
+          words: ['INTEGER', 'STRING', 'REAL', 'BOOLEAN', 'CHAR'],
+          grid: [
+            ['I', 'N', 'T', 'E', 'G', 'E', 'R'],
+            ['S', 'T', 'R', 'I', 'N', 'G', 'X'],
+            ['R', 'E', 'A', 'L', 'X', 'B', 'O'],
+            ['B', 'O', 'O', 'L', 'E', 'A', 'N'],
+            ['C', 'H', 'A', 'R', 'X', 'X', 'X']
+          ]
+        },
+        game6: {
+          title: 'Urutkan Program 1',
+          type: 'urut',
+          difficulty: '⭐⭐',
+          content: 'Urutkan langkah-langkah program dengan benar!',
+          steps: [
+            'TAMPIILKAN "Masukkan nama:"',
+            'INPUT nama',
+            'MULAI',
+            'TAMPILKAN "Halo, " + nama',
+            'SELESAI'
+          ],
+          correct: [2, 0, 1, 3, 4]
+        },
+        game7: {
+          title: 'Urutkan Program 2',
+          type: 'urut',
+          difficulty: '⭐⭐⭐',
+          content: 'Urutkan langkah program dengan kondisi!',
+          steps: [
+            'SELESAI',
+            'INPUT nilai',
+            'IF nilai ≥ 70 THEN',
+            'MULAI',
+            'TAMPILKAN "LULUS"',
+            'END IF'
+          ],
+          correct: [3, 1, 2, 4, 5, 0]
+        },
+        game8: {
+          title: 'Kumpul Syntax 1',
+          type: 'timed',
+          difficulty: '⭐⭐',
+          timeLimit: 60,
+          content: 'Kumpulkan syntax yang benar sebanyak mungkin!'
+        },
+        game9: {
+          title: 'Kumpul Syntax 2',
+          type: 'timed',
+          difficulty: '⭐⭐⭐',
+          timeLimit: 45,
+          content: 'Tantangan waktu: Kumpulkan syntax lanjutan!'
+        },
+        game10: {
+          title: 'Sambung Pseudocode',
+          type: 'sambung',
+          difficulty: '⭐⭐⭐',
+          content: 'Lengkapi pseudocode yang belum selesai!'
+        }
+      };
+      
+      const game = games[gameId];
+      if (!game) return '';
+      
+      return `
+        <div class="min-h-full w-full overflow-auto tech-bg" style="background-color: ${config.bg_color}">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, #f59e0b, #f97316)">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+              <div class="text-white">
+                <h1 class="font-bubble text-3xl font-bold">${game.title}</h1>
+                <p class="text-lg opacity-90">Tingkat kesulitan: ${game.difficulty}</p>
+              </div>
+              <button onclick="currentSubMenu = null; currentMenu = 'bermain'; renderApp()" class="px-6 py-3 bg-white text-orange-600 rounded-full font-bold hover:bg-gray-100 transition-all">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6 max-w-4xl mx-auto">
+            ${renderGameContent(game, gameId)}
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderGameContent(game, gameId) {
+      if (game.type === 'jodoh') {
+        // Shuffle right side for mixing
+        const shuffledRight = [...game.pairs].sort(() => Math.random() - 0.5);
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">🔗 Jodohkan pasangan yang benar!</h3>
+            <p class="mb-6 text-sm opacity-70">Pilih jawaban yang sesuai untuk setiap pernyataan di sebelah kiri.</p>
+            
+            <div class="space-y-4 mb-8">
+              ${game.pairs.map((pair, idx) => `
+                <div class="flex gap-4 items-center p-4 rounded-xl" style="background-color: ${config.secondary_color}; border-left: 4px solid ${config.primary_color}">
+                  <div class="flex-1 p-3 rounded-lg bg-white font-semibold" style="color: ${config.text_color}">
+                    ${pair.left}
+                  </div>
+                  <div class="text-2xl">→</div>
+                  <select class="flex-1 p-3 rounded-lg font-semibold cursor-pointer transition-all hover:shadow-lg" id="select-${idx}" style="color: ${config.text_color}; background-color: white; border: 2px solid ${config.primary_color}">
+                    <option value="">-- Pilih Jawaban --</option>
+                    ${shuffledRight.map(p => `<option value="${p.right}">${p.right}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+            
+            <button onclick="checkJodohGame(${game.pairs.length}, ${JSON.stringify(game.pairs).replace(/"/g, '&quot;')})" class="w-full px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90 hover:scale-105 transform" style="background-color: ${config.primary_color}">
+              ✓ Periksa Jawaban
+            </button>
+            
+            <div id="jodoh-feedback-${gameId}" class="hidden mt-6"></div>
+          </div>
+        `;
+      } else if (game.type === 'klik') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-2" style="color: ${config.primary_color}">🔍 ${game.content}</h3>
+            <p class="mb-4 text-sm opacity-70">Kata yang dicari: <strong>${game.words.join(', ')}</strong></p>
+            
+            <!-- Found Words Display -->
+            <div id="found-words-${gameId}" class="mb-6 p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-sm font-semibold mb-2" style="color: ${config.primary_color}">Kata ditemukan:</p>
+              <div id="found-list-${gameId}" class="flex flex-wrap gap-2">
+                <span class="text-xs opacity-70">(belum ada)</span>
+              </div>
+            </div>
+            
+            <div class="mb-8 p-6 rounded-xl overflow-auto" style="background-color: ${config.secondary_color}; border: 3px solid ${config.primary_color}">
+              <div class="inline-block">
+                ${game.grid.map((row, rowIdx) => `
+                  <div class="flex gap-2 mb-2">
+                    ${row.map((letter, colIdx) => `
+                      <button data-cari-id="${gameId}" data-cari-row="${rowIdx}" data-cari-col="${colIdx}" onclick="selectGridCell(this, '${letter}', ${rowIdx}, ${colIdx}, '${gameId}', ${JSON.stringify(game.words).replace(/"/g, '&quot;')})" class="w-12 h-12 rounded-lg font-bold text-lg cursor-pointer transition-all hover:scale-110 hover:shadow-lg" style="background-color: white; color: ${config.primary_color}; border: 2px solid ${config.primary_color}; font-family: monospace" >
+                        ${letter}
+                      </button>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="flex gap-4">
+              <button onclick="checkCariGame('${gameId}', ${JSON.stringify(game.words).replace(/"/g, '&quot;')})" class="flex-1 px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90 transform hover:scale-105" style="background-color: ${config.primary_color}">
+                ✓ Selesai
+              </button>
+              <button onclick="resetCariGame('${gameId}')" class="flex-1 px-6 py-4 rounded-xl font-bold transition-all hover:opacity-90 transform hover:scale-105" style="background-color: ${config.secondary_color}; color: ${config.primary_color}; border: 2px solid ${config.primary_color}">
+                🔄 Ulang
+              </button>
+            </div>
+            
+            <div id="cari-feedback-${gameId}" class="hidden mt-6"></div>
+          </div>
+        `;
+      } else if (game.type === 'urut') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-2" style="color: ${config.primary_color}">📋 ${game.content}</h3>
+            <p class="mb-6 text-sm opacity-70">Urutkan langkah-langkah program dengan benar! Gunakan tombol panah ⬆️ ⬇️ untuk mengatur urutan.</p>
+            
+            <div id="urutan-container-${gameId}" class="space-y-3 mb-8">
+              ${game.steps.map((step, idx) => `
+                <div class="p-4 rounded-xl font-semibold transition-all hover:shadow-lg" data-urutan-index="${idx}" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border-left: 4px solid ${config.primary_color}; display: flex; justify-content: space-between; align-items: center">
+                  <div class="flex items-center flex-1">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full mr-3 text-white font-bold" style="background-color: ${config.primary_color}; min-width: 32px">${idx + 1}</span>
+                    <span>${step}</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="moveUpStep(${idx}, '${gameId}')" class="px-3 py-2 rounded-lg font-bold text-white transition-all hover:scale-110" style="background-color: ${config.accent_color}">⬆️</button>
+                    <button onclick="moveDownStep(${idx}, '${gameId}')" class="px-3 py-2 rounded-lg font-bold text-white transition-all hover:scale-110" style="background-color: ${config.accent_color}">⬇️</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            
+            <div class="flex gap-4">
+              <button onclick="checkUrutanOrder('${gameId}', ${JSON.stringify(game.correct)}, ${game.steps.length})" class="flex-1 px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+                ✓ Periksa Urutan
+              </button>
+              <button onclick="resetUrutanGame('${gameId}')" class="flex-1 px-6 py-4 rounded-xl font-bold transition-all hover:opacity-90" style="background-color: ${config.secondary_color}; color: ${config.primary_color}; border: 2px solid ${config.primary_color}">
+                🔄 Ulang
+              </button>
+            </div>
+            
+            <div id="urutan-feedback-${gameId}" class="hidden mt-6"></div>
+          </div>
+        `;
+      } else if (game.type === 'timed') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <div class="flex justify-between items-center mb-8">
+              <h3 class="text-2xl font-bold" style="color: ${config.primary_color}">⏱️ ${game.content}</h3>
+              <div id="timer-display-${gameId}" class="text-4xl font-bold px-8 py-4 rounded-2xl text-white" style="background-color: ${config.accent_color}; min-width: 120px; text-align: center">
+                ${game.timeLimit}
+              </div>
+            </div>
+            
+            <p class="mb-6 text-sm opacity-70">Kumpulkan sebanyak mungkin syntax yang benar sebelum waktu habis! Setiap klik = +10 poin</p>
+            
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              ${Array(12).fill(0).map((_, idx) => {
+                const syntaxOptions = [
+                  'INPUT', 'OUTPUT', 'MULAI', 'SELESAI', 'PROSES', 'IF',
+                  'ELSE', 'FOR', 'WHILE', 'INTEGER', 'STRING', 'BOOLEAN'
+                ];
+                return `
+                  <button onclick="collectSyntax(this, '${gameId}')" class="p-6 rounded-xl font-bold text-lg transition-all hover:scale-105 transform" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border: 2px solid ${config.primary_color}">
+                    ${syntaxOptions[idx]}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            
+            <div class="mb-4 p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="font-semibold" style="color: ${config.text_color}">Poin: <span id="points-display-${gameId}" class="text-2xl font-bold" style="color: ${config.primary_color}">0</span></p>
+            </div>
+            
+            <button id="start-timed-btn-${gameId}" onclick="startTimedGame(${game.timeLimit}, '${gameId}')" class="w-full px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+              🎮 Mulai Game
+            </button>
+          </div>
+        `;
+      } else if (game.type === 'sambung') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">📝 ${game.content}</h3>
+            
+            <div class="mb-8 p-6 rounded-xl font-mono text-sm" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border-left: 4px solid ${config.primary_color}; line-height: 1.8">
+              MULAI<br>
+              &nbsp;&nbsp;INPUT nama<br>
+              &nbsp;&nbsp;INPUT nilai<br>
+              &nbsp;&nbsp;IF nilai ≥ 70 THEN<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="background-color: yellow; color: black; padding: 2px 6px; border-radius: 4px;">_______ (isi jawaban)</span><br>
+              &nbsp;&nbsp;ELSE<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;TAMPILKAN "TIDAK LULUS"<br>
+              &nbsp;&nbsp;END IF<br>
+              SELESAI
+            </div>
+            
+            <div class="mb-8">
+              <label class="block font-semibold mb-4" style="color: ${config.text_color}">Pilih jawaban yang tepat:</label>
+              <div class="space-y-3">
+                <button onclick="checkSambungAnswer('A', '${config.primary_color}')" class="w-full p-4 rounded-lg font-semibold text-left transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border-left: 4px solid ${config.primary_color}">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full mr-3 text-white text-sm font-bold" style="background-color: ${config.primary_color}">A</span>
+                  TAMPILKAN "LULUS"
+                </button>
+                <button onclick="checkSambungAnswer('B', '${config.primary_color}')" class="w-full p-4 rounded-lg font-semibold text-left transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border-left: 4px solid ${config.primary_color}">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full mr-3 text-white text-sm font-bold" style="background-color: ${config.primary_color}">B</span>
+                  INPUT status
+                </button>
+                <button onclick="checkSambungAnswer('C', '${config.primary_color}')" class="w-full p-4 rounded-lg font-semibold text-left transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border-left: 4px solid ${config.primary_color}">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full mr-3 text-white text-sm font-bold" style="background-color: ${config.primary_color}">C</span>
+                  SELESAI
+                </button>
+                <button onclick="checkSambungAnswer('D', '${config.primary_color}')" class="w-full p-4 rounded-lg font-semibold text-left transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}; border-left: 4px solid ${config.primary_color}">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full mr-3 text-white text-sm font-bold" style="background-color: ${config.primary_color}">D</span>
+                  FOR i = 1 TO 10
+                </button>
+              </div>
+            </div>
+            
+            <div id="sambung-feedback" class="hidden mb-6"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+    
+    function checkJodohGame(totalPairs, pairs) {
+      let correct = 0;
+      let allAnswered = true;
+      const selections = [];
+      
+      for (let i = 0; i < totalPairs; i++) {
+        const select = document.getElementById(`select-${i}`);
+        const value = select.value;
+        
+        if (!value) {
+          allAnswered = false;
+          break;
+        }
+        selections.push(value);
+      }
+      
+      if (!allAnswered) {
+        alert('⚠️ Silakan jawab semua pertanyaan terlebih dahulu!');
+        return;
+      }
+      
+      // Check answers
+      for (let i = 0; i < pairs.length; i++) {
+        if (selections[i] === pairs[i].right) {
+          correct++;
+        }
+      }
+      
+      const feedbackEl = document.getElementById(`jodoh-feedback-${currentSubMenu}`);
+      const percentage = Math.round((correct / totalPairs) * 100);
+      
+      if (correct === totalPairs) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ SEMPURNA!</p>
+            <p class="text-green-700">Semua jawaban Anda benar! +10 poin</p>
+            <p class="text-green-700 mt-3 text-sm">Skor: ${correct}/${totalPairs} (${percentage}%)</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-orange-100 border-2 border-orange-500 pulse-feedback">
+            <p class="font-bold text-orange-700 text-lg mb-2">⚠️ BELUM SEMPURNA</p>
+            <p class="text-orange-700">Anda benar ${correct} dari ${totalPairs} jawaban.</p>
+            <p class="text-orange-700 mt-3 text-sm">Skor: ${correct}/${totalPairs} (${percentage}%)</p>
+            <p class="text-orange-700 mt-3 text-sm"><strong>Coba lagi untuk mendapatkan skor sempurna!</strong></p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    // Cari Game State - Improved version
+    let cariGameState = {};
+    
+    // Urutan Game State
+    let urutanGameState = {};
+    
+    function selectGridCell(btn, letter, row, col, gameId, words) {
+      if (!cariGameState[gameId]) {
+        cariGameState[gameId] = {
+          selected: [],
+          foundWords: [],
+          gridState: {} // Track button states
+        };
+      }
+      
+      const state = cariGameState[gameId];
+      const key = `${row},${col}`;
+      
+      // Check if already selected
+      const isSelected = state.selected.some(s => s.key === key);
+      
+      if (isSelected) {
+        // Remove from selection
+        state.selected = state.selected.filter(s => s.key !== key);
+        btn.style.backgroundColor = 'white';
+        btn.style.color = document.body.style.color || '#1e3a8a';
+        btn.style.transform = 'scale(1)';
+        btn.style.opacity = '1';
+      } else {
+        // Add to selection (only consecutive cells)
+        state.selected.push({ letter, row, col, key });
+        btn.style.backgroundColor = '#3b82f6';
+        btn.style.color = 'white';
+        btn.style.transform = 'scale(1.05)';
+        btn.style.opacity = '1';
+      }
+      
+      // Auto-check for words after each selection
+      checkForWords(gameId, words);
+    }
+    
+    function checkForWords(gameId, words) {
+      const state = cariGameState[gameId];
+      const selectedLetters = state.selected.map(s => s.letter).join('');
+      
+      // Check if selected letters form any word
+      words.forEach(word => {
+        if (selectedLetters.toUpperCase() === word.toUpperCase()) {
+          if (!state.foundWords.includes(word)) {
+            state.foundWords.push(word);
+            
+            // Mark found cells as green
+            state.selected.forEach(s => {
+              const btn = document.querySelector(`[data-cari-row="${s.row}"][data-cari-col="${s.col}"]`);
+              if (btn) {
+                btn.style.backgroundColor = '#10b981';
+                btn.style.color = 'white';
+                btn.style.borderColor = '#10b981';
+                btn.disabled = true;
+                btn.style.cursor = 'not-allowed';
+                btn.style.opacity = '0.8';
+              }
+            });
+          }
+          
+          // Clear selection for next word
+          state.selected = [];
+          
+          // Update display
+          updateFoundWordsDisplay(gameId);
+          
+          // Play sound effect (visual feedback)
+          state.selected.forEach(s => {
+            const btn = document.querySelector(`[data-cari-row="${s.row}"][data-cari-col="${s.col}"]`);
+            if (btn) btn.style.transform = 'scale(1)';
+          });
+        }
+      });
+    }
+    
+    function updateFoundWordsDisplay(gameId) {
+      const state = cariGameState[gameId];
+      const foundList = document.getElementById(`found-list-${gameId}`);
+      
+      if (state.foundWords.length === 0) {
+        foundList.innerHTML = '<span class="text-xs opacity-70">(belum ada)</span>';
+      } else {
+        foundList.innerHTML = state.foundWords.map(word => `
+          <span class="px-3 py-1 rounded-full text-white text-xs font-bold" style="background-color: #10b981">
+            ✓ ${word}
+          </span>
+        `).join('');
+      }
+    }
+    
+    function resetCariGame(gameId) {
+      // Reset state
+      cariGameState[gameId] = {
+        selected: [],
+        foundWords: [],
+        gridState: {}
+      };
+      
+      // Reset all buttons
+      document.querySelectorAll(`[data-cari-id="${gameId}"]`).forEach(btn => {
+        btn.style.backgroundColor = 'white';
+        btn.style.color = '#1e40af';
+        btn.style.transform = 'scale(1)';
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        btn.style.cursor = 'pointer';
+      });
+      
+      updateFoundWordsDisplay(gameId);
+      const feedbackEl = document.getElementById(`cari-feedback-${gameId}`);
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+    }
+    
+    function checkCariGame(gameId, words) {
+      const state = cariGameState[gameId];
+      const feedbackEl = document.getElementById(`cari-feedback-${gameId}`);
+      
+      if (state.foundWords.length === words.length) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ SEMPURNA!</p>
+            <p class="text-green-700">Anda menemukan semua ${words.length} kata! +10 poin</p>
+            <p class="text-green-700 mt-3 text-sm">Kata-kata: ${state.foundWords.join(', ')}</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-orange-100 border-2 border-orange-500 pulse-feedback">
+            <p class="font-bold text-orange-700 text-lg mb-2">⚠️ BELUM SELESAI</p>
+            <p class="text-orange-700">Anda menemukan ${state.foundWords.length} dari ${words.length} kata.</p>
+            <p class="text-orange-700 mt-3 text-sm"><strong>Kata yang belum ditemukan:</strong></p>
+            <p class="text-orange-700 text-sm">${words.filter(w => !state.foundWords.includes(w)).join(', ')}</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function collectSyntax(btn, gameId) {
+      playSound('click');
+      btn.style.opacity = '0.5';
+      btn.disabled = true;
+      const pointsDisplay = document.getElementById(`points-display-${gameId}`);
+      const points = parseInt(pointsDisplay.textContent) + 10;
+      pointsDisplay.textContent = points;
+    }
+    
+    function startTimedGame(timeLimit, gameId) {
+      let remaining = timeLimit;
+      const startBtn = document.getElementById(`start-timed-btn-${gameId}`);
+      const timerDisplay = document.getElementById(`timer-display-${gameId}`);
+      const pointsDisplay = document.getElementById(`points-display-${gameId}`);
+      
+      startBtn.disabled = true;
+      startBtn.textContent = '⏳ Game berlangsung...';
+      
+      const interval = setInterval(() => {
+        remaining--;
+        timerDisplay.textContent = remaining;
+        
+        if (remaining <= 0) {
+          clearInterval(interval);
+          startBtn.disabled = false;
+          startBtn.textContent = '✓ Selesai!';
+          
+          // Disable all syntax buttons
+          document.querySelectorAll(`#timer-display-${gameId}`).parentElement?.parentElement?.querySelectorAll('button').forEach(btn => {
+            if (btn.id !== `start-timed-btn-${gameId}`) btn.disabled = true;
+          });
+          
+          const finalPoints = parseInt(pointsDisplay.textContent);
+          score += finalPoints;
+          
+          // Show final feedback
+          const container = startBtn.parentElement;
+          const feedbackDiv = document.createElement('div');
+          feedbackDiv.className = 'mt-6 p-6 rounded-xl bg-green-100 border-2 border-green-500';
+          feedbackDiv.innerHTML = `
+            <p class="font-bold text-green-700 text-lg mb-2">✅ WAKTU HABIS!</p>
+            <p class="text-green-700">Anda mengumpulkan <strong>${finalPoints}</strong> poin! +${finalPoints} poin ke skor total</p>
+          `;
+          container.appendChild(feedbackDiv);
+        }
+      }, 1000);
+    }
+    
+    function moveUpStep(idx, gameId) {
+      if (!urutanGameState[gameId]) {
+        urutanGameState[gameId] = Array.from({length: document.querySelectorAll(`#urutan-container-${gameId} > div`).length}, (_, i) => i);
+      }
+      
+      const steps = urutanGameState[gameId];
+      if (idx > 0) {
+        [steps[idx], steps[idx - 1]] = [steps[idx - 1], steps[idx]];
+        renderUrutanDisplay(gameId);
+      }
+    }
+    
+    function moveDownStep(idx, gameId) {
+      if (!urutanGameState[gameId]) {
+        urutanGameState[gameId] = Array.from({length: document.querySelectorAll(`#urutan-container-${gameId} > div`).length}, (_, i) => i);
+      }
+      
+      const steps = urutanGameState[gameId];
+      const maxIdx = document.querySelectorAll(`#urutan-container-${gameId} > div`).length - 1;
+      if (idx < maxIdx) {
+        [steps[idx], steps[idx + 1]] = [steps[idx + 1], steps[idx]];
+        renderUrutanDisplay(gameId);
+      }
+    }
+    
+    function renderUrutanDisplay(gameId) {
+      const container = document.getElementById(`urutan-container-${gameId}`);
+      const steps = urutanGameState[gameId];
+      
+      if (!container || !steps) return;
+      
+      const items = container.querySelectorAll('[data-urutan-index]');
+      const stepTexts = Array.from(items).map(item => item.querySelector('span:last-child').textContent);
+      
+      items.forEach((item, idx) => {
+        const actualIdx = steps[idx];
+        item.querySelector('span:first-of-type').textContent = idx + 1;
+        item.querySelector('span:last-child').textContent = stepTexts[actualIdx];
+        item.dataset.urutanIndex = actualIdx;
+      });
+    }
+    
+    function checkUrutanOrder(gameId, correctOrder, totalSteps) {
+      if (!urutanGameState[gameId]) {
+        urutanGameState[gameId] = Array.from({length: totalSteps}, (_, i) => i);
+      }
+      
+      const currentOrder = urutanGameState[gameId];
+      const isCorrect = JSON.stringify(currentOrder) === JSON.stringify(correctOrder);
+      const feedbackEl = document.getElementById(`urutan-feedback-${gameId}`);
+      
+      if (isCorrect) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ URUTAN BENAR!</p>
+            <p class="text-green-700">Semua langkah program sudah diurutkan dengan benar! +10 poin</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-orange-100 border-2 border-orange-500 pulse-feedback">
+            <p class="font-bold text-orange-700 text-lg mb-2">⚠️ URUTAN BELUM BENAR</p>
+            <p class="text-orange-700">Cek kembali urutan langkah-langkah program Anda dan gunakan tombol panah untuk mengatur ulang.</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function resetUrutanGame(gameId) {
+      urutanGameState[gameId] = undefined;
+      renderApp();
+      const feedbackEl = document.getElementById(`urutan-feedback-${gameId}`);
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+    }
+    
+    function checkSambungAnswer(answer, primaryColor) {
+      const correct = 'A';
+      const feedbackEl = document.getElementById('sambung-feedback');
+      
+      if (answer === correct) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ JAWABAN BENAR!</p>
+            <p class="text-green-700">TAMPILKAN "LULUS" adalah instruksi yang tepat untuk menampilkan hasil ketika nilai ≥ 70.</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-red-100 border-2 border-red-500 pulse-feedback">
+            <p class="font-bold text-red-700 text-lg mb-2">❌ JAWABAN SALAH!</p>
+            <p class="text-red-700"><strong>Jawaban yang benar:</strong> A. TAMPILKAN "LULUS"</p>
+            <p class="text-red-700 mt-2">Instruksi TAMPILKAN digunakan untuk menampilkan output ke user.</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function renderBerlatihMenu() {
+      const items = menuStructure.berlatih.items;
+      const berlatihImages = {
+        pg1: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop',
+        pg2: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop',
+        pg3: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop',
+        bs1: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+        bs2: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+        ir1: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+        ir2: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
+        pb1: 'https://images.unsplash.com/photo-1516534775068-bb6baff4854d?w=400&h=300&fit=crop',
+        pb2: 'https://images.unsplash.com/photo-1516534775068-bb6baff4854d?w=400&h=300&fit=crop',
+        jodoh1: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop'
+      };
+      return `
+        <div class="min-h-full w-full overflow-auto tech-bg" style="background-color: ${config.bg_color}">
+          <div class="floating-particles">
+            ${Array(8).fill(0).map(() => '<div class="particle-dot"></div>').join('')}
+          </div>
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, #10b981, #059669)">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+              <div class="text-white">
+                <h1 class="font-bubble text-4xl font-bold mb-2">✍️ Berlatih</h1>
+                <p class="text-lg opacity-90">10 Soal Evaluasi Pseudocode</p>
+              </div>
+              <button onclick="goToMenu('home')" class="px-6 py-3 bg-white text-green-600 rounded-full font-bold hover:bg-gray-100 transition-all">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${items.map((item, idx) => `
+                <div onclick="doQuiz('${item.id}')" class="p-6 rounded-2xl shadow-lg cursor-pointer card-hover card-float fade-in-up" style="background-color: white; border-top: 4px solid #10b981; animation-delay: ${idx * 0.08}s">
+                  <div class="mb-4 w-full h-32 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, #d1fae5, #a7f3d0)">
+                    <img src="${berlatihImages[item.id] || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop'}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\"0 0 200 140\" class=\"w-full h-full\"><rect x=\"40\" y=\"30\" width=\"120\" height=\"80\" fill=\"#10b981\" rx=\"4\"/><text x=\"70\" y=\"70\" font-size=\"14\" font-weight=\"bold\" fill=\"white\">✓</text><text x=\"120\" y=\"70\" font-size=\"14\" font-weight=\"bold\" fill=\"white\">✗</text><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"white\" font-weight=\"bold\">LATIHAN</text></svg>'">
+                  </div>
+                  <h3 class="text-xl font-bold mb-2" style="color: #10b981">${item.title}</h3>
+                  <p class="text-sm mb-3" style="color: ${config.text_color}">Tipe: <strong>${item.type}</strong></p>
+                  <p class="text-xl mb-4">${item.difficulty}</p>
+                  <div class="px-4 py-2 rounded-full bg-green-100 text-green-600 font-bold text-sm inline-block glow-pulse">
+                    Kerjakan →
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderQuizPage() {
+      const quizId = currentSubMenu;
+      const quizzes = {
+        pg1: {
+          title: 'Pilihan Ganda 1',
+          type: 'pg',
+          difficulty: '⭐',
+          question: 'Apa fungsi utama pseudocode dalam programming?',
+          options: [
+            'Untuk langsung menjalankan program di komputer',
+            'Untuk merencanakan logika program sebelum coding',
+            'Untuk mengubah bahasa Inggris ke bahasa Indonesia',
+            'Untuk mengoptimalkan performa program'
+          ],
+          correct: 1,
+          explanation: 'Pseudocode digunakan sebagai alat perencanaan untuk memahami alur program sebelum menulis kode pemrograman yang sesungguhnya.'
+        },
+        pg2: {
+          title: 'Pilihan Ganda 2',
+          type: 'pg',
+          difficulty: '⭐⭐',
+          question: 'Instruksi mana yang digunakan untuk menerima input dari user?',
+          options: [
+            'OUTPUT nama',
+            'INPUT nama',
+            'TAMPILKAN nama',
+            'PROSES nama'
+          ],
+          correct: 1,
+          explanation: 'INPUT adalah instruksi untuk menerima data dari pengguna, sementara OUTPUT/TAMPILKAN untuk menampilkan hasil.'
+        },
+        pg3: {
+          title: 'Pilihan Ganda 3',
+          type: 'pg',
+          difficulty: '⭐⭐⭐',
+          question: 'Tipe data apa yang tepat untuk menyimpan nilai rata-rata 8.5?',
+          options: [
+            'INTEGER',
+            'STRING',
+            'BOOLEAN',
+            'REAL'
+          ],
+          correct: 3,
+          explanation: 'REAL (atau FLOAT) digunakan untuk bilangan desimal, sedangkan INTEGER untuk bilangan bulat.'
+        },
+        pg_image: {
+          title: 'Pilihan Ganda dengan Gambar',
+          type: 'pg_image',
+          difficulty: '⭐⭐',
+          question: 'Berdasarkan diagram alur di atas, instruksi mana yang benar?',
+          imageId: 'flowchart_1',
+          imageDescription: 'Diagram alur flowchart program',
+          options: [
+            'INPUT nama, TAMPILKAN nama',
+            'TAMPILKAN nama, INPUT nama',
+            'PROSES nama, INPUT nama',
+            'SELESAI, MULAI'
+          ],
+          correct: 0,
+          explanation: 'Urutan yang benar adalah terlebih dahulu INPUT (menerima data), kemudian TAMPILKAN (menampilkan hasil).'
+        },
+        bs1: {
+          title: 'Benar/Salah 1',
+          type: 'bs',
+          difficulty: '⭐',
+          statement: 'Pseudocode harus ditulis dalam bahasa pemrograman yang spesifik.',
+          correct: false,
+          explanation: 'SALAH - Pseudocode ditulis dalam bahasa manusia yang mudah dipahami, bukan bahasa pemrograman.'
+        },
+        bs2: {
+          title: 'Benar/Salah 2',
+          type: 'bs',
+          difficulty: '⭐⭐',
+          statement: 'Variabel dalam pseudocode dapat menampung data dengan tipe data yang berbeda-beda.',
+          correct: true,
+          explanation: 'BENAR - Variabel dapat mengubah nilainya selama program berjalan.'
+        },
+        ir1: {
+          title: 'Isian Rumpang 1',
+          type: 'isian',
+          difficulty: '⭐',
+          question: 'Instruksi untuk menampilkan hasil dalam pseudocode adalah _______.',
+          answer: 'TAMPILKAN',
+          options: ['TAMPILKAN', 'OUTPUT', 'PRINT', 'DISPLAY'],
+          explanation: 'TAMPILKAN (atau OUTPUT) adalah instruksi standar untuk menampilkan hasil dalam pseudocode.'
+        },
+        ir2: {
+          title: 'Isian Rumpang 2',
+          type: 'isian',
+          difficulty: '⭐⭐',
+          question: 'Struktur pseudocode dimulai dengan _______ dan diakhiri dengan SELESAI.',
+          answer: 'MULAI',
+          options: ['MULAI', 'START', 'BEGIN', 'AWAL'],
+          explanation: 'Setiap pseudocode dimulai dengan MULAI dan diakhiri dengan SELESAI.'
+        },
+        pb1: {
+          title: 'Pilih Banyak 1',
+          type: 'pilih_banyak',
+          difficulty: '⭐⭐',
+          question: 'Mana saja yang termasuk tipe data dasar dalam pseudocode? (Pilih 2)',
+          options: [
+            { text: 'INTEGER', correct: true },
+            { text: 'ARRAY', correct: false },
+            { text: 'STRING', correct: true },
+            { text: 'FUNCTION', correct: false }
+          ],
+          explanation: 'INTEGER dan STRING adalah tipe data dasar, sedangkan ARRAY dan FUNCTION adalah struktur data lanjutan.'
+        },
+        pb2: {
+          title: 'Pilih Banyak 2',
+          type: 'pilih_banyak',
+          difficulty: '⭐⭐⭐',
+          question: 'Mana saja yang merupakan struktur kontrol program? (Pilih 3)',
+          options: [
+            { text: 'IF-ELSE', correct: true },
+            { text: 'VARIABEL', correct: false },
+            { text: 'FOR LOOP', correct: true },
+            { text: 'WHILE LOOP', correct: true }
+          ],
+          explanation: 'IF-ELSE, FOR LOOP, dan WHILE LOOP adalah struktur kontrol. VARIABEL bukan struktur kontrol.'
+        },
+        jodoh1: {
+          title: 'Jodohkan',
+          type: 'jodoh',
+          difficulty: '⭐⭐⭐',
+          question: 'Jodohkan istilah dengan definisinya:',
+          pairs: [
+            { left: 'Instruksi menerima data', right: 'INPUT' },
+            { left: 'Instruksi menampilkan data', right: 'OUTPUT' },
+            { left: 'Pengolahan data', right: 'PROSES' },
+            { left: 'Tipe data bilangan bulat', right: 'INTEGER' },
+            { left: 'Tipe data teks', right: 'STRING' }
+          ],
+          correct: [1, 2, 3, 4, 5]
+        }
+      };
+      
+      const quiz = quizzes[quizId];
+      if (!quiz) return '';
+      
+      return `
+        <div class="min-h-full w-full overflow-auto" style="background-color: ${config.bg_color}">
+          <!-- Header -->
+          <div class="p-6" style="background: linear-gradient(135deg, #10b981, #059669)">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+              <div class="text-white">
+                <h1 class="font-bubble text-3xl font-bold">${quiz.title}</h1>
+                <p class="text-lg opacity-90">Tingkat kesulitan: ${quiz.difficulty}</p>
+              </div>
+              <button onclick="currentSubMenu = null; currentMenu = 'berlatih'; renderApp()" class="px-6 py-3 bg-white text-green-600 rounded-full font-bold hover:bg-gray-100 transition-all">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="p-6 max-w-4xl mx-auto">
+            ${renderQuizContent(quiz, quizId)}
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderQuizContent(quiz, quizId) {
+      if (quiz.type === 'pg') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">❓ ${quiz.question}</h3>
+            
+            <div class="space-y-3 mb-8">
+              ${quiz.options.map((opt, i) => `
+                <button onclick="checkAnswer(${i}, ${quiz.correct}, '${quiz.explanation}')" class="w-full p-4 rounded-xl text-left font-semibold transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full mr-3 text-white" style="background-color: ${config.primary_color}">${String.fromCharCode(65 + i)}</span>
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            
+            <div id="quiz-feedback" class="hidden"></div>
+          </div>
+        `;
+      } else if (quiz.type === 'pg_image') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">❓ ${quiz.question}</h3>
+            
+            <!-- Image Placeholder -->
+            <div class="mb-8 w-full h-64 rounded-2xl flex items-center justify-center" style="background-color: ${config.secondary_color}; border: 3px dashed ${config.primary_color}">
+              <div class="text-center">
+                <div class="text-6xl mb-3">🖼️</div>
+                <p style="color: ${config.text_color}" class="font-semibold">
+                  Placeholder: ${quiz.imageDescription}<br>
+                  <span class="text-xs opacity-70">(ID: ${quiz.imageId})</span>
+                </p>
+              </div>
+            </div>
+            
+            <div class="space-y-3 mb-8">
+              ${quiz.options.map((opt, i) => `
+                <button onclick="checkAnswer(${i}, ${quiz.correct}, '${quiz.explanation}')" class="w-full p-4 rounded-xl text-left font-semibold transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full mr-3 text-white" style="background-color: ${config.primary_color}">${String.fromCharCode(65 + i)}</span>
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            
+            <div id="quiz-feedback" class="hidden"></div>
+          </div>
+        `;
+      } else if (quiz.type === 'bs') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">✔️ Pernyataan</h3>
+            <p class="text-lg font-semibold mb-10 p-6 rounded-xl" style="color: ${config.text_color}; background-color: ${config.secondary_color}">"${quiz.statement}"</p>
+            
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              <button onclick="checkBSAnswer(true, ${quiz.correct}, '${quiz.explanation}')" class="p-8 rounded-2xl font-bold text-white text-xl transition-all hover:scale-105 hover:shadow-lg transform" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3)">
+                <div class="text-4xl mb-2">✓</div>
+                BENAR
+              </button>
+              <button onclick="checkBSAnswer(false, ${quiz.correct}, '${quiz.explanation}')" class="p-8 rounded-2xl font-bold text-white text-xl transition-all hover:scale-105 hover:shadow-lg transform" style="background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3)">
+                <div class="text-4xl mb-2">✗</div>
+                SALAH
+              </button>
+            </div>
+            
+            <div id="quiz-feedback" class="hidden mt-6"></div>
+          </div>
+        `;
+      } else if (quiz.type === 'isian') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">📝 ${quiz.question}</h3>
+            
+            <div class="mb-8">
+              <input type="text" id="answer-input" placeholder="Masukkan jawaban..." maxlength="50" class="w-full px-4 py-3 rounded-xl border-2 font-semibold text-lg focus:outline-none focus:ring-4 transition-all" style="border-color: ${config.primary_color}">
+            </div>
+            
+            <div class="flex gap-4 mb-8">
+              ${quiz.options.map((opt, i) => `
+                <button onclick="document.getElementById('answer-input').value = '${opt}'" class="px-4 py-2 rounded-lg font-semibold transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}; color: ${config.text_color}">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            
+            <button onclick="checkIsianAnswer(document.getElementById('answer-input').value, '${quiz.answer}', '${quiz.explanation}')" class="w-full px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+              ✓ Periksa Jawaban
+            </button>
+            
+            <div id="quiz-feedback" class="hidden mt-6"></div>
+          </div>
+        `;
+      } else if (quiz.type === 'pilih_banyak') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">☑️ ${quiz.question}</h3>
+            
+            <div class="space-y-3 mb-8">
+              ${quiz.options.map((opt, i) => `
+                <label class="flex items-center p-4 rounded-xl cursor-pointer transition-all hover:shadow-lg" style="background-color: ${config.secondary_color}">
+                  <input type="checkbox" class="quiz-checkbox" data-index="${i}" data-correct="${opt.correct}" style="width: 20px; height: 20px; cursor: pointer;">
+                  <span class="ml-4 font-semibold" style="color: ${config.text_color}">${opt.text}</span>
+                </label>
+              `).join('')}
+            </div>
+            
+            <button onclick="checkMultiAnswerNew(${JSON.stringify(quiz.options.map((o, i) => ({i, correct: o.correct})))} , '${quiz.explanation}')" class="w-full px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+              ✓ Periksa Jawaban
+            </button>
+            
+            <div id="quiz-feedback" class="hidden mt-6"></div>
+          </div>
+        `;
+      } else if (quiz.type === 'jodoh') {
+        return `
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-6" style="color: ${config.primary_color}">🔗 ${quiz.question}</h3>
+            
+            <div class="space-y-4 mb-8">
+              ${quiz.pairs.map((pair, idx) => `
+                <div class="flex gap-4 items-center p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+                  <div class="flex-1 p-3 rounded-lg bg-white font-semibold" style="color: ${config.text_color}">
+                    ${pair.left}
+                  </div>
+                  <div class="text-2xl">↔️</div>
+                  <select class="flex-1 p-3 rounded-lg font-semibold cursor-pointer" style="color: ${config.text_color}; border: 2px solid ${config.primary_color}">
+                    <option>-- Pilih --</option>
+                    ${quiz.pairs.map(p => `<option>${p.right}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+            
+            <button onclick="alert('✅ Jawaban benar! Semua pasangan tepat.')" class="w-full px-6 py-4 rounded-xl font-bold text-white text-lg transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+              ✓ Periksa Jawaban
+            </button>
+            
+            <div id="quiz-feedback" class="hidden mt-6"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+    
+    function checkAnswer(selected, correct, explanation) {
+      const feedbackEl = document.getElementById('quiz-feedback');
+      if (selected === correct) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ JAWABAN BENAR!</p>
+            <p class="text-green-700">${explanation}</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-red-100 border-2 border-red-500 pulse-feedback">
+            <p class="font-bold text-red-700 text-lg mb-2">❌ JAWABAN SALAH!</p>
+            <p class="text-red-700">${explanation}</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function checkBSAnswer(selected, correct, explanation) {
+      const feedbackEl = document.getElementById('quiz-feedback');
+      if (selected === correct) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ JAWABAN BENAR!</p>
+            <p class="text-green-700">${explanation}</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-red-100 border-2 border-red-500 pulse-feedback">
+            <p class="font-bold text-red-700 text-lg mb-2">❌ JAWABAN SALAH!</p>
+            <p class="text-red-700">${explanation}</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function checkIsianAnswer(userAnswer, correct, explanation) {
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const isCorrect = userAnswer.toUpperCase().trim() === correct.toUpperCase().trim();
+      if (isCorrect) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ JAWABAN BENAR!</p>
+            <p class="text-green-700">${explanation}</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-red-100 border-2 border-red-500 pulse-feedback">
+            <p class="font-bold text-red-700 text-lg mb-2">❌ JAWABAN SALAH!</p>
+            <p class="text-red-700"><strong>Jawaban yang benar:</strong> ${correct}</p>
+            <p class="text-red-700 mt-2">${explanation}</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function checkMultiAnswerNew(options, explanation) {
+      const selected = Array.from(document.querySelectorAll('.quiz-checkbox:checked')).map(el => {
+        return options.find(o => o.i === parseInt(el.dataset.index));
+      });
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const correctCount = selected.filter(o => o && o.correct).length;
+      const selectedCount = selected.length;
+      const expectedCount = options.filter(o => o.correct).length;
+      const isCorrect = selectedCount === expectedCount && selected.every(o => o && o.correct);
+      
+      if (isCorrect) {
+        playSound('correct');
+        createParticles();
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-green-100 border-2 border-green-500 pulse-feedback">
+            <p class="font-bold text-green-700 text-lg mb-2">✅ JAWABAN BENAR!</p>
+            <p class="text-green-700">${explanation}</p>
+          </div>
+        `;
+      } else {
+        playSound('wrong');
+        feedbackEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-red-100 border-2 border-red-500 pulse-feedback">
+            <p class="font-bold text-red-700 text-lg mb-2">❌ JAWABAN SALAH!</p>
+            <p class="text-red-700"><strong>Anda memilih ${selectedCount} jawaban, seharusnya ${expectedCount} jawaban yang benar.</strong></p>
+            <p class="text-red-700 mt-2">${explanation}</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    function playSound(type) {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioContext.currentTime;
+      
+      if (type === 'correct') {
+        // Success tone: C5-E5-G5
+        const notes = [261.63, 329.63, 392.00];
+        notes.forEach((freq, idx) => {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.frequency.value = freq;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.3, now + idx * 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.15);
+          osc.start(now + idx * 0.1);
+          osc.stop(now + idx * 0.1 + 0.15);
+        });
+      } else if (type === 'wrong') {
+        // Error buzz: low note descent
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+        osc.type = 'square';
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'click') {
+        // Click sound: short beep
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = 800;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+    }
+    
+    // Celebration particles
+    function createParticles(x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      const particles = ['🎉', '✨', '⭐', '🌟', '💫'];
+      for (let i = 0; i < 5; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.setProperty('--delay', i * 0.1 + 's');
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 1000);
+      }
+    }
+    
+    // Shake feedback
+    function shakeElement(element) {
+      element.classList.add('shake');
+      setTimeout(() => element.classList.remove('shake'), 500);
+    }
+    
+    function startLogin(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('student-name');
+      const classSelect = document.getElementById('student-class');
+      
+      if (!nameInput.value.trim()) {
+        alert('Silakan masukkan nama Anda!');
+        return;
+      }
+      
+      if (!classSelect.value) {
+        alert('Silakan pilih kelas Anda!');
+        return;
+      }
+      
+      studentName = nameInput.value.trim();
+      studentClass = classSelect.value;
+      gameStarted = true;
+      currentMenu = 'home';
+      
+      // Auto-play music when login
+      setTimeout(() => {
+        playBackgroundMusic();
+      }, 500);
+      
+      renderApp();
+    }
+    
+    // Background Music Control
+    function toggleBackgroundMusic() {
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('music-toggle-btn');
+      
+      if (audio.paused) {
+        audio.play().catch(e => console.log('Auto-play blocked by browser'));
+        btn.textContent = '🎵 Matikan Musik';
+      } else {
+        audio.pause();
+        btn.textContent = '🎵 Putar Musik Latar';
+      }
+    }
+    
+    function playBackgroundMusic() {
+      const audio = document.getElementById('bg-music');
+      if (audio && audio.paused) {
+        audio.volume = 0.3; // Set volume to 30%
+        audio.play().catch(e => console.log('Auto-play blocked:', e));
+        const btn = document.getElementById('music-toggle-btn');
+        if (btn) btn.textContent = '🎵 Matikan Musik';
+      }
+    }
+    
+    function stopBackgroundMusic() {
+      const audio = document.getElementById('bg-music');
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    }
+    
+    function logoutUser() {
+      currentMenu = 'home';
+      currentSubMenu = null;
+      currentSlide = 0;
+      score = 0;
+      totalQuestions = 0;
+      answeredQuestions.clear();
+      studentName = '';
+      studentClass = '';
+      gameStarted = false;
+      stopBackgroundMusic();
+      renderApp();
+    }
+    
+    function goToMenu(menu) {
+      currentMenu = menu;
+      currentSubMenu = null;
+      renderApp();
+    }
+    
+    function viewBelajarItem(itemId) {
+      currentSubMenu = itemId;
+      renderApp();
+    }
+    
+    function checkBelajarAnswer(selected, correct) {
+      const feedbackEl = document.getElementById('answer-feedback');
+      if (selected === correct) {
+        score += 10;
+        feedbackEl.innerHTML = `
+          <div class="mt-4 p-4 rounded-lg bg-green-100 border-2 border-green-500">
+            <p class="font-bold text-green-700">✅ BENAR! Jawaban Anda tepat.</p>
+          </div>
+        `;
+      } else {
+        feedbackEl.innerHTML = `
+          <div class="mt-4 p-4 rounded-lg bg-red-100 border-2 border-red-500">
+            <p class="font-bold text-red-700">❌ SALAH! Coba lagi atau lanjut ke materi berikutnya.</p>
+          </div>
+        `;
+      }
+      feedbackEl.classList.remove('hidden');
+    }
+    
+    function playGame(gameId) {
+      currentSubMenu = gameId;
+      renderApp();
+    }
+    
+    function doQuiz(quizId) {
+      currentSubMenu = quizId;
+      renderApp();
+    }
+    
+    function applyColors() {
+      document.body.style.backgroundColor = config.bg_color;
+    }
+    
+    function showMateriInfo() {
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 flex items-center justify-center p-4 z-50 backdrop-blur-sm';
+      modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-2xl p-6 max-w-md w-full bounce-in" style="max-height: 90vh; overflow-auto">
+          <div class="flex justify-end mb-4">
+            <button onclick="this.closest('div').parentElement.remove()" class="w-8 h-8 rounded-full flex items-center justify-center text-xl hover:bg-gray-200 transition">
+              ✕
+            </button>
+          </div>
+          
+          <h2 class="font-bubble text-2xl font-bold mb-6" style="color: ${config.primary_color}">
+            Informasi Materi
+          </h2>
+          
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Fase / Kelas</p>
+              <p class="font-bold" style="color: ${config.text_color}">Fase F / Kelas X (10)</p>
+            </div>
+            
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Mata Pelajaran</p>
+              <p class="font-bold" style="color: ${config.text_color}">Informatika</p>
+            </div>
+            
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Unit</p>
+              <p class="font-bold" style="color: ${config.text_color}">Berpikir Komputasional</p>
+            </div>
+            
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Sub Unit</p>
+              <p class="font-bold" style="color: ${config.text_color}">Penggunaan Pseudocode untuk Program Sederhana</p>
+            </div>
+          </div>
+          
+          <button onclick="this.closest('div').parentElement.remove()" class="w-full mt-6 px-6 py-3 rounded-full font-bold text-white transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+            Tutup
+          </button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+    }
+    
+    function showProfilPengembang() {
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 flex items-center justify-center p-4 z-50 backdrop-blur-sm';
+      modal.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-2xl p-6 max-w-md w-full bounce-in" style="max-height: 90vh; overflow-auto">
+          <div class="flex justify-end mb-4">
+            <button onclick="this.closest('div').parentElement.remove()" class="w-8 h-8 rounded-full flex items-center justify-center text-xl hover:bg-gray-200 transition">
+              ✕
+            </button>
+          </div>
+          
+          <h2 class="font-bubble text-2xl font-bold mb-6 text-center" style="color: ${config.primary_color}">
+            Profil Pengembang
+          </h2>
+          
+         <div class="mb-6 p-4 rounded-2xl text-center" style="background-color: ${config.secondary_color}">
+  <div class="mb-4 flex justify-center">
+    <div class="w-32 h-32 rounded-full flex items-center justify-center shadow-lg overflow-hidden" style="border: 4px solid ${config.primary_color}; background-color: ${config.bg_color}">
+      <img src="gambar/eka.png" alt="Ibu Eka" class="w-full h-full object-cover object-center" />
+    </div>
+  </div>
+</div>
+          
+          <div class="space-y-4 mb-6">
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Nama</p>
+              <p class="font-bold" style="color: ${config.text_color}">EKA YANI, S.Kom.</p>
+            </div>
+            
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Instansi</p>
+              <p class="font-bold" style="color: ${config.text_color}">SMA Muhammadiyah Boarding School</p>
+            </div>
+            
+            <div class="p-4 rounded-xl" style="background-color: ${config.secondary_color}">
+              <p class="text-xs font-semibold mb-1" style="color: ${config.primary_color}">Jenis</p>
+              <div class="flex justify-center mt-2">
+                <span class="px-3 py-1 rounded-full text-white text-xs font-bold" style="background-color: ${config.accent_color}">
+                  Media Pembelajaran Interaktif
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <button onclick="this.closest('div').parentElement.remove()" class="w-full px-6 py-3 rounded-full font-bold text-white transition-all hover:opacity-90" style="background-color: ${config.primary_color}">
+            Tutup
+          </button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+    }
+    
+    // Element SDK Integration
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      renderApp();
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.bg_color || defaultConfig.bg_color,
+            set: (value) => { cfg.bg_color = value; window.elementSdk.setConfig({ bg_color: value }); }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { cfg.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => { cfg.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => { cfg.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['app_title', cfg.app_title || defaultConfig.app_title],
+        ['welcome_text', cfg.welcome_text || defaultConfig.welcome_text]
+      ]);
+    }
+    
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      renderApp();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0e325c417b9897c',t:'MTc4MTg3ODU0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
